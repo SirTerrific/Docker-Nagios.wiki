@@ -49,4 +49,4 @@ act a besoin d'un accès au démon Docker de l'hôte. Le test de fumée passe pa
 
 Ces deux fichiers sont exclus du contexte Docker par `.dockerignore`.
 
-Voir aussi [[Mise à jour des versions|Mise-a-jour-des-versions]] pour le test de migration sur des volumes existants.
+Voir aussi [Mise à jour des versions](Mise-a-jour-des-versions) pour le test de migration sur des volumes existants.

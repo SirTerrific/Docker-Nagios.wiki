@@ -1,6 +1,6 @@
 # Modules complémentaires
 
-Tous ces composants sont installés au build par le `Dockerfile` (voir [[Construction de l'image|Construction-de-l-image]]).
+Tous ces composants sont installés au build par le `Dockerfile` (voir [Construction de l'image](Construction-de-l-image)).
 
 ## nagiosgraph
 
@@ -8,13 +8,13 @@ Tous ces composants sont installés au build par le `Dockerfile` (voir [[Constru
 
 **Chaîne de données.**
 
-1. Nagios écrit les perfdata des services dans `perfdata.log` (voir [[Configuration Nagios|Configuration-Nagios]]).
+1. Nagios écrit les perfdata des services dans `perfdata.log` (voir [Configuration Nagios](Configuration-Nagios)).
 2. Toutes les 10 s, la commande `process-service-perfdata` lance `/opt/nagiosgraph/bin/insert.pl`, qui alimente les fichiers RRD de `/opt/nagiosgraph/var`.
 3. Les services qui héritent de `graphed-service` affichent un lien vers `show.cgi`.
 
 **Correctif de multi-sélection.** Au build, `fix-nagiosgraph-multiple-selection.sh` modifie `ngshared.pm` par `sed`. Dans les appels `popup_menu` des listes `period` et `db`, `-multiple => 1` devient `-multiple`, ce qui répare la sélection multiple dans l'interface. Le script est ensuite supprimé. Ce correctif ne touche que l'exemple copié dans `/orig/graph-etc` : un volume `nagiosgraph/etc` existant garde son `ngshared.pm`.
 
-**Au démarrage**, le service `nagios` fait un `chown` vers `nagios` de `/opt/nagiosgraph`. Il tente aussi une réinstallation si `ngshared.pm` manque, mais cette tentative ne peut pas aboutir parce que les sources ont été supprimées au build (voir [[Démarrage et supervision|Demarrage-et-supervision]]).
+**Au démarrage**, le service `nagios` fait un `chown` vers `nagios` de `/opt/nagiosgraph`. Il tente aussi une réinstallation si `ngshared.pm` manque, mais cette tentative ne peut pas aboutir parce que les sources ont été supprimées au build (voir [Démarrage et supervision](Demarrage-et-supervision)).
 
 ## NagiosTV
 

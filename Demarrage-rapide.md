@@ -27,13 +27,13 @@ L'interface est servie sur `http://localhost:8080/nagios/` (identifiants par dé
 
 | Tâche | Page |
 |---|---|
-| Comprendre ou modifier une étape du build | [[Construction de l'image|Construction-de-l-image]] |
-| Diagnostiquer un service qui ne démarre pas, comprendre le premier démarrage ou l'arrêt | [[Démarrage et supervision runit|Demarrage-et-supervision]] |
-| Modifier la configuration Nagios livrée par défaut | [[Configuration Nagios fournie|Configuration-Nagios]] |
-| Choisir les variables d'environnement et les volumes, réutiliser des volumes existants | [[Variables d'environnement et volumes|Variables-et-volumes]] |
-| Travailler sur nagiosgraph, NagiosTV, NSCA, NRPE ou les plugins | [[Modules complémentaires|Modules-complementaires]] |
-| Monter une version de Nagios ou d'un composant | [[Mise à jour des versions|Mise-a-jour-des-versions]] |
-| Lancer ou étendre les tests, faire tourner la CI localement | [[Tests et intégration continue|Tests-et-CI]] |
+| Comprendre ou modifier une étape du build | [Construction de l'image](Construction-de-l-image) |
+| Diagnostiquer un service qui ne démarre pas, comprendre le premier démarrage ou l'arrêt | [Démarrage et supervision runit](Demarrage-et-supervision) |
+| Modifier la configuration Nagios livrée par défaut | [Configuration Nagios fournie](Configuration-Nagios) |
+| Choisir les variables d'environnement et les volumes, réutiliser des volumes existants | [Variables d'environnement et volumes](Variables-et-volumes) |
+| Travailler sur nagiosgraph, NagiosTV, NSCA, NRPE ou les plugins | [Modules complémentaires](Modules-complementaires) |
+| Monter une version de Nagios ou d'un composant | [Mise à jour des versions](Mise-a-jour-des-versions) |
+| Lancer ou étendre les tests, faire tourner la CI localement | [Tests et intégration continue](Tests-et-CI) |
 
 ## À retenir
 

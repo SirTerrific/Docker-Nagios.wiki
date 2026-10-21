@@ -12,7 +12,7 @@ Toutes les variables sont déclarées par `ENV` dans le `Dockerfile`. Pour savoi
 | `NAGIOS_FQDN` | `nagios.example.com` | build **et** démarrage | Au build : `mailname` de postfix et `ServerName` d'Apache. Au démarrage : `mydestination` et `/etc/mailname`. |
 | `NAGIOS_TIMEZONE` | `UTC` | build **et** démarrage | Au build : `use_timezone` ajouté à `nagios.cfg`. Au démarrage : `TZ` d'Apache. Avec un volume `etc` existant, le fuseau de Nagios reste celui écrit dans son `nagios.cfg`. |
 | `NAGIOS_HOME`, `NAGIOS_USER`, `NAGIOS_GROUP`, `NAGIOS_CMDUSER`, `NAGIOS_CMDGROUP`, `APACHE_RUN_*` | `/opt/nagios`, `nagios` | build | Chemins et comptes figés dans les binaires compilés. Ne pas les changer à l'exécution. |
-| `NAGIOS_BRANCH` … `NAGIOSTV_VERSION` | voir Dockerfile | build | Versions des composants (voir [[Mise à jour des versions|Mise-a-jour-des-versions]]). |
+| `NAGIOS_BRANCH` … `NAGIOSTV_VERSION` | voir Dockerfile | build | Versions des composants (voir [Mise à jour des versions](Mise-a-jour-des-versions)). |
 
 ## Volumes
 
@@ -25,7 +25,7 @@ Toutes les variables sont déclarées par `ENV` dans le `Dockerfile`. Pour savoi
 | `/opt/Custom-Nagios-Plugins` | Plugins propres au site, à référencer explicitement dans la configuration |
 | `/var/log/apache2` | Journaux Apache |
 
-Au démarrage, `start_nagios` remplit chacun des quatre premiers volumes avec l'exemple de `/orig` **s'il est vide**. Il ne modifie jamais un volume qui contient déjà des fichiers (voir [[Démarrage et supervision|Demarrage-et-supervision]]).
+Au démarrage, `start_nagios` remplit chacun des quatre premiers volumes avec l'exemple de `/orig` **s'il est vide**. Il ne modifie jamais un volume qui contient déjà des fichiers (voir [Démarrage et supervision](Demarrage-et-supervision)).
 
 Le fichier `docker-compose.yml` montre ce modèle : cinq volumes nommés (`nagiosetc`, `nagiosvar`, `customplugins`, `nagiosgraphvar`, `nagiosgraphetc`) sur l'image `jasonrivers/nagios:latest`. Ce fichier utilise l'ancienne clé `version: '3'` et ne déclare aucun port.
 

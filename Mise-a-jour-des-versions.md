@@ -22,7 +22,7 @@ Le tableau des versions du `README.md` n'est pas mis à jour automatiquement. Il
 1. **Vérifier les versions publiées** sur les pages de release ou avec `git ls-remote --tags`. Lire le Changelog et le document UPGRADING de Nagios Core pour chaque version sautée.
 2. **Modifier les `ENV`** concernées dans le `Dockerfile` (et le tableau du `README.md`).
 3. **Construire l'image** : `docker build -t nagios-fork:<version> .`.
-4. **Lancer le test de fumée** sur un conteneur neuf : `bash tests/smoke.sh <conteneur> <version>`. Le workflow CI fait la même chose (voir [[Tests et CI|Tests-et-CI]]).
+4. **Lancer le test de fumée** sur un conteneur neuf : `bash tests/smoke.sh <conteneur> <version>`. Le workflow CI fait la même chose (voir [Tests et CI](Tests-et-CI)).
 5. **Tester la migration** : démarrer d'abord `jasonrivers/nagios:latest` sur des volumes, le laisser créer son état, puis relancer la nouvelle image sur **les mêmes volumes**. Vérifier ensuite que :
    - `nagios -v` ne signale aucune erreur sur la configuration existante ;
    - `retention.dat` est relu (commentaires et acquittements toujours présents) ;
@@ -31,7 +31,7 @@ Le tableau des versions du `README.md` n'est pas mis à jour automatiquement. Il
 
 ## Règles pour ne pas casser les installations existantes
 
-- **Ne pas modifier l'UID 997 ni le GID 1001** de `nagios`. Ce sont ceux de l'image d'origine, et les fichiers des volumes leur appartiennent (voir [[Variables et volumes|Variables-et-volumes]]).
+- **Ne pas modifier l'UID 997 ni le GID 1001** de `nagios`. Ce sont ceux de l'image d'origine, et les fichiers des volumes leur appartiennent (voir [Variables et volumes](Variables-et-volumes)).
 - **Ne pas déplacer** `/opt/nagios`, `/opt/nagiosgraph`, ni les chemins des volumes. Les `nagios.cfg` existants les référencent en dur.
 - **Ne pas compter sur l'overlay pour livrer une nouvelle option.** `start_nagios` ne copie les exemples que dans un volume vide. Toute nouveauté de configuration doit soit avoir une valeur par défaut acceptable, soit être documentée pour une application manuelle.
 - **Garder les fins de ligne LF** sur les scripts de l'overlay (imposé par `.gitattributes`). Un script `run` en CRLF ne démarre pas.

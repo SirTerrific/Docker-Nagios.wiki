@@ -1,8 +1,8 @@
 # Configuration Nagios fournie
 
-Le dépôt livre une configuration Nagios d'exemple sous `overlay/opt/nagios/etc/`. Pendant le build, `make install-config` installe d'abord les fichiers d'exemple de Nagios Core. `ADD overlay /` remplace ensuite `nagios.cfg`, `cgi.cfg`, `objects/commands.cfg`, `objects/localhost.cfg` et `objects/templates.cfg`. Les autres fichiers, comme `contacts.cfg`, `timeperiods.cfg` et `resource.cfg`, restent ceux de Nagios Core (voir [[Construction de l'image|Construction-de-l-image]]).
+Le dépôt livre une configuration Nagios d'exemple sous `overlay/opt/nagios/etc/`. Pendant le build, `make install-config` installe d'abord les fichiers d'exemple de Nagios Core. `ADD overlay /` remplace ensuite `nagios.cfg`, `cgi.cfg`, `objects/commands.cfg`, `objects/localhost.cfg` et `objects/templates.cfg`. Les autres fichiers, comme `contacts.cfg`, `timeperiods.cfg` et `resource.cfg`, restent ceux de Nagios Core (voir [Construction de l'image](Construction-de-l-image)).
 
-Cette configuration n'est copiée dans `/opt/nagios/etc` que si le volume est vide au démarrage (voir [[Démarrage et supervision|Demarrage-et-supervision]]). Un volume existant garde sa propre configuration, même après une mise à jour de l'image.
+Cette configuration n'est copiée dans `/opt/nagios/etc` que si le volume est vide au démarrage (voir [Démarrage et supervision](Demarrage-et-supervision)). Un volume existant garde sa propre configuration, même après une mise à jour de l'image.
 
 ## `nagios.cfg`
 
@@ -31,4 +31,4 @@ Cette configuration n'est copiée dans `/opt/nagios/etc` que si le volume est vi
 - **`localhost.cfg`** décrit l'hôte `localhost` (modèle `linux-server`) et ses services d'exemple (PING, Root Partition, Current Users, Total Processes, Current Load, …). Chaque service hérite de `local-service,graphed-service` et affiche donc une icône de graphe.
 - **`commands.cfg`** reprend les commandes de check standard et définit `process-service-perfdata` avec la ligne de commande `/opt/nagiosgraph/bin/insert.pl`. Le Dockerfile corrige ensuite le chemin de `mail` (`/bin/mail` → `/usr/bin/mail`).
 
-Le traitement des perfdata côté nagiosgraph est décrit dans [[Modules complémentaires|Modules-complementaires]]. Les volumes et variables sont décrits dans [[Variables et volumes|Variables-et-volumes]].
+Le traitement des perfdata côté nagiosgraph est décrit dans [Modules complémentaires](Modules-complementaires). Les volumes et variables sont décrits dans [Variables et volumes](Variables-et-volumes).

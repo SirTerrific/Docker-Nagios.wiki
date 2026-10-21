@@ -5,13 +5,13 @@ L'image entière est définie par un seul `Dockerfile` à la racine. Il n'y a pa
 ## Base et versions
 
 - Base : `ubuntu:24.04`.
-- Les versions des composants sont fixées par des `ENV` en tête de fichier : `NAGIOS_BRANCH`, `NAGIOS_PLUGINS_BRANCH`, `NRPE_BRANCH`, `NCPA_BRANCH`, `NSCA_BRANCH`, `NAGIOSTV_VERSION`. Ce sont des tags ou branches Git (ou une version de release pour NagiosTV). La procédure pour les modifier est décrite dans [[Mise à jour des versions|Mise-a-jour-des-versions]].
+- Les versions des composants sont fixées par des `ENV` en tête de fichier : `NAGIOS_BRANCH`, `NAGIOS_PLUGINS_BRANCH`, `NRPE_BRANCH`, `NCPA_BRANCH`, `NSCA_BRANCH`, `NAGIOSTV_VERSION`. Ce sont des tags ou branches Git (ou une version de release pour NagiosTV). La procédure pour les modifier est décrite dans [Mise à jour des versions](Mise-a-jour-des-versions).
 - D'autres `ENV` définissent les chemins et comptes : `NAGIOS_HOME=/opt/nagios`, `NAGIOS_USER`/`NAGIOS_GROUP`/`NAGIOS_CMDUSER`/`NAGIOS_CMDGROUP` (tous `nagios`), `APACHE_RUN_USER`/`APACHE_RUN_GROUP` (`nagios`), ainsi que les variables `NG_*` lues par l'installateur de nagiosgraph.
 
 ## Ordre des étapes
 
 1. **Paquets système** : préconfiguration de postfix via `debconf-set-selections`, puis un seul `apt-get install` (Apache, PHP, outils de compilation, bibliothèques Perl et Python pour les plugins, SNMP, postfix, rsyslog, runit, `parallel`…). Le cache apt est vidé dans la même couche.
-2. **Comptes** : le groupe `nagios` est créé avec le GID 1001 et l'utilisateur `nagios` avec l'UID 997 (`useradd --system -u 997`). Ces identifiants fixes sont ceux de l'image d'origine `jasonrivers/nagios`, ce qui permet de garder l'accès aux fichiers des volumes existants (voir [[Variables et volumes|Variables-et-volumes]]).
+2. **Comptes** : le groupe `nagios` est créé avec le GID 1001 et l'utilisateur `nagios` avec l'UID 997 (`useradd --system -u 997`). Ces identifiants fixes sont ceux de l'image d'origine `jasonrivers/nagios`, ce qui permet de garder l'accès aux fichiers des volumes existants (voir [Variables et volumes](Variables-et-volumes)).
 3. **qstat** : cloné et compilé depuis `multiplay/qstat`, sans version fixée.
 4. **Nagios Core** : clone de `NagiosEnterprises/nagioscore` au tag `$NAGIOS_BRANCH`, `./configure` avec `--prefix=/opt/nagios`, `--enable-event-broker` et les utilisateurs/groupes de commande, puis `make all install install-config install-commandmode install-webconf`.
 5. **Nagios Plugins** : `nagios-plugins` à `$NAGIOS_PLUGINS_BRANCH`, avec IPv6 et des commandes ping explicites. `check_icmp` reçoit le bit setuid root, et `utils.pm` est lié dans `/usr/lib/nagios/plugins`.
@@ -32,7 +32,7 @@ L'image entière est définie par un seul `Dockerfile` à la racine. Il n'y a pa
 
 - `EXPOSE 80 5667` : interface web, et NSCA en TCP.
 - `VOLUME` : `/opt/nagios/var`, `/opt/nagios/etc`, `/var/log/apache2`, `/opt/Custom-Nagios-Plugins`, `/opt/nagiosgraph/var`, `/opt/nagiosgraph/etc`.
-- `CMD [ "/usr/local/bin/start_nagios" ]`. Voir [[Démarrage et supervision|Demarrage-et-supervision]].
+- `CMD [ "/usr/local/bin/start_nagios" ]`. Voir [Démarrage et supervision](Demarrage-et-supervision).
 
 ## Points d'attention
 
@@ -41,4 +41,4 @@ L'image entière est définie par un seul `Dockerfile` à la racine. Il n'y a pa
 - Les scripts de l'overlay doivent avoir des fins de ligne LF. `.gitattributes` l'impose (`* text=auto eol=lf`) afin qu'un checkout sous Windows ne casse pas les scripts dans l'image.
 - Le Dockerfile utilise encore la syntaxe `ENV clé valeur` et l'instruction `MAINTAINER`. Docker signale `LegacyKeyValueFormat` mais le build fonctionne.
 
-Les composants complémentaires sont détaillés dans [[Modules complémentaires|Modules-complementaires]].
+Les composants complémentaires sont détaillés dans [Modules complémentaires](Modules-complementaires).
