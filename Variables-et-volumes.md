@@ -6,7 +6,7 @@ Toutes les variables sont déclarées par `ENV` dans le `Dockerfile`. Pour savoi
 
 | Variable | Défaut | Lue | Effet |
 |---|---|---|---|
-| `NAGIOSADMIN_USER` / `NAGIOSADMIN_PASS` | `nagiosadmin` / `nagios` | au démarrage | Crée `htpasswd.users` **seulement s'il n'existe pas**. Les droits CGI restent accordés à `nagiosadmin` dans `cgi.cfg`. |
+| `NAGIOSADMIN_USER` / `NAGIOSADMIN_PASS` | `nagiosadmin` / `nagios` | au démarrage | Crée `htpasswd.users` **seulement s'il n'existe pas**. Un avertissement est écrit sur stderr si le mot de passe vaut encore `nagios`. Les droits CGI restent accordés à `nagiosadmin` dans `cgi.cfg`. |
 | `MAIL_RELAY_HOST` | vide | au démarrage (postfix) | Définit `relayhost` dans `main.cf`. |
 | `MAIL_INET_PROTOCOLS` | vide | au démarrage (postfix) | Définit `inet_protocols`. |
 | `NAGIOS_FQDN` | `nagios.example.com` | build **et** démarrage | Au build : `mailname` de postfix et `ServerName` d'Apache. Au démarrage : `mydestination` et `/etc/mailname`. |
@@ -27,7 +27,7 @@ Toutes les variables sont déclarées par `ENV` dans le `Dockerfile`. Pour savoi
 
 Au démarrage, `start_nagios` remplit chacun des quatre premiers volumes avec l'exemple de `/orig` **s'il est vide**. Il ne modifie jamais un volume qui contient déjà des fichiers (voir [Démarrage et supervision](Demarrage-et-supervision)).
 
-Le fichier `docker-compose.yml` montre ce modèle : cinq volumes nommés (`nagiosetc`, `nagiosvar`, `customplugins`, `nagiosgraphvar`, `nagiosgraphetc`) sur l'image `jasonrivers/nagios:latest`. Ce fichier utilise l'ancienne clé `version: '3'` et ne déclare aucun port.
+Le fichier `docker-compose.yml` montre ce modèle : cinq volumes nommés (`nagiosetc`, `nagiosvar`, `customplugins`, `nagiosgraphvar`, `nagiosgraphetc`) sur l'image `ghcr.io/sirterrific/docker-nagios:latest`. Ce fichier utilise l'ancienne clé `version: '3'` et ne déclare aucun port.
 
 ## Compatibilité avec les volumes existants
 

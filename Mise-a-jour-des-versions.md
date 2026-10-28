@@ -15,7 +15,7 @@ Toutes les versions des composants sont déclarées dans les `ENV` en tête du `
 
 L'étape NSCA fait son `git checkout` sur `$NSCA_BRANCH`. Elle utilisait auparavant `$NSCA_TAG`, une variable jamais définie : le build compilait alors la branche par défaut au lieu du tag voulu.
 
-Le tableau des versions du `README.md` n'est pas mis à jour automatiquement. Il faut le modifier en même temps que le Dockerfile.
+Le tableau des versions du `README.md` indique Nagios Core 4.5.14, comme le Dockerfile, mais il n'est pas synchronisé automatiquement. Il faut le modifier en même temps que le Dockerfile.
 
 ## Procédure
 
@@ -23,11 +23,15 @@ Le tableau des versions du `README.md` n'est pas mis à jour automatiquement. Il
 2. **Modifier les `ENV`** concernées dans le `Dockerfile` (et le tableau du `README.md`).
 3. **Construire l'image** : `docker build -t nagios-fork:<version> .`.
 4. **Lancer le test de fumée** sur un conteneur neuf : `bash tests/smoke.sh <conteneur> <version>`. Le workflow CI fait la même chose (voir [Tests et CI](Tests-et-CI)).
-5. **Tester la migration** : démarrer d'abord `jasonrivers/nagios:latest` sur des volumes, le laisser créer son état, puis relancer la nouvelle image sur **les mêmes volumes**. Vérifier ensuite que :
+5. **Tester la migration** : `bash tests/migrate.sh <image> [ancienne-image]`. Le script démarre `jasonrivers/nagios:latest` (ou l'ancienne image donnée) sur des volumes neufs, ajoute un marqueur dans `contacts.cfg`, l'arrête, puis démarre la nouvelle image sur **les mêmes volumes**, lance `tests/smoke.sh` et vérifie que le marqueur est toujours là. Les points contrôlés sont :
    - `nagios -v` ne signale aucune erreur sur la configuration existante ;
    - `retention.dat` est relu (commentaires et acquittements toujours présents) ;
    - les fichiers des volumes appartiennent toujours à `nagios` et restent écrivables ;
    - les cinq services runit sont en état `run`.
+
+## Rafraîchir les dépôts tiers figés
+
+qstat, nagiosgraph et les six collections de plugins sont figés sur un SHA dans le `Dockerfile` (`git -C <dossier> checkout <sha>`). Pour les mettre à jour : relever le dernier commit avec `git ls-remote <url> HEAD`, remplacer le SHA, puis refaire le build, le test de fumée et le test de migration.
 
 ## Règles pour ne pas casser les installations existantes
 
