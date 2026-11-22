@@ -33,6 +33,10 @@ Le tableau des versions du `README.md` indique Nagios Core 4.5.14, comme le Dock
 
 qstat, nagiosgraph et les six collections de plugins sont figés sur un SHA dans le `Dockerfile` (`git -C <dossier> checkout <sha>`). Pour les mettre à jour : relever le dernier commit avec `git ls-remote <url> HEAD`, remplacer le SHA, puis refaire le build, le test de fumée et le test de migration.
 
+## Reconstruction de sécurité de l'image publiée
+
+Le workflow `.github/workflows/build.yml` se lance chaque lundi à 04:00 UTC (`schedule`) et peut aussi être lancé à la main (`workflow_dispatch`). Dans les deux cas, le job `publish` reconstruit l'image avec `docker build --pull` (image de base Ubuntu à jour, `apt-get upgrade` du Dockerfile) puis la pousse sur ghcr.io sous trois tags : `latest`, la version de Nagios Core (ex. `4.5.14`) et un tag immuable `<version>-AAAAMMJJ-<sha7>`. Le tag immuable permet de revenir à un build précis. Pour appliquer la mise à jour : `docker compose pull && docker compose up -d`.
+
 ## Règles pour ne pas casser les installations existantes
 
 - **Ne pas modifier l'UID 997 ni le GID 1001** de `nagios`. Ce sont ceux de l'image d'origine, et les fichiers des volumes leur appartiennent (voir [Variables et volumes](Variables-et-volumes)).

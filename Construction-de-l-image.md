@@ -10,7 +10,7 @@ L'image entière est définie par un seul `Dockerfile` à la racine. Il n'y a pa
 
 ## Ordre des étapes
 
-1. **Paquets système** : préconfiguration de postfix via `debconf-set-selections`, puis un seul `apt-get install` (Apache, PHP, outils de compilation, bibliothèques Perl et Python pour les plugins, SNMP, postfix, rsyslog, runit, `parallel`…). Le cache apt est vidé dans la même couche.
+1. **Paquets système** : préconfiguration de postfix via `debconf-set-selections`, puis `apt-get update && apt-get upgrade -y` (correctifs de sécurité Ubuntu à chaque build) et un seul `apt-get install` (Apache, PHP, outils de compilation, bibliothèques Perl et Python pour les plugins, SNMP, postfix, rsyslog, runit, `parallel`, `tcsh` — interpréteur requis par des plugins dont le shebang est `#!/bin/csh`…). Le cache apt est vidé dans la même couche.
 2. **Comptes** : le groupe `nagios` est créé avec le GID 1001 et l'utilisateur `nagios` avec l'UID 997 (`useradd --system -u 997`). Ces identifiants fixes sont ceux de l'image d'origine `jasonrivers/nagios`, ce qui permet de garder l'accès aux fichiers des volumes existants (voir [Variables et volumes](Variables-et-volumes)).
 3. **qstat** : cloné depuis `multiplay/qstat`, figé sur un commit précis (`git checkout <sha>`), puis compilé.
 4. **Nagios Core** : clone de `NagiosEnterprises/nagioscore` au tag `$NAGIOS_BRANCH`, `./configure` avec `--prefix=/opt/nagios`, `--enable-event-broker` et les utilisateurs/groupes de commande, puis `make all install install-config install-commandmode install-webconf`.
